@@ -1,34 +1,83 @@
-# Favorite Movies
 
-UIKit-приложение со списком моих 20 любимых фильмов в `UITableView` с собственной ячейкой: постер, название, режиссёр и год, рейтинг из 5 звёзд (SF Symbols, с половинками).
+# Favorite Cartoons
 
-## Скриншоты
+
+A UIKit application that displays a list of my 20 favorite
+Disney and Pixar animated movies using UITableView and
+custom table view cells.
+
+Each cartoon includes a poster, title, animation studio,
+release year, and a five-star rating with half-star support
+using SF Symbols.
+
+## Screenshots
 
 | iPhone SE (3rd generation) | iPhone 16 Pro Max |
-|---|---|
+|:---:|:---:|
 | <img src="screenshots/iphone-se.png" width="260"> | <img src="screenshots/iphone-16-pro-max.png" width="260"> |
 
-## Как устроено
+## Project Structure
 
-- `FavoriteItem` — структура фильма: `title`, `subtitle`, `imageName`, `rating` (0–5 с шагом 0.5).
-- `FavoritesLibrary` — массив из 20 фильмов в одном месте.
-- `FavoriteCell` — подкласс `UITableViewCell`: только `@IBOutlet` из storyboard и метод `configure(with:)`, который заново заполняет все поля при каждом переиспользовании ячейки.
-- `ViewController` — реализует `UITableViewDataSource`: одна строка на элемент, ячейки создаются через `dequeueReusableCell(withIdentifier:for:)` с идентификатором `FavoriteCell`.
+- `FavoriteItem` — a data model containing `title`,
+  `subtitle`, `imageName`, and `rating`.
 
-## Вёрстка
+- `FavoritesLibrary` — an array of 20 Disney and Pixar
+  animated movies stored in one place.
 
-Вся вёрстка в `Main.storyboard`, кода вёрстки нет.
+- `FavoriteCell` — a custom UITableViewCell subclass
+  containing IBOutlet connections from Storyboard and
+  a `configure(with:)` method that updates all cell
+  properties during cell reuse.
 
-- `UITableView` занимает весь Safe Area.
-- Прототип ячейки: класс `FavoriteCell`, identifier `FavoriteCell`.
-- Внутри ячейки: `Outer Stack` (горизонтальный) с постером 60×90 слева и `Info Stack` (вертикальный) справа: название, подзаголовок и `Rating Stack` из 5 звёзд.
-- Constraints только у постера (ширина и высота) и у `Outer Stack` (прикреплён к краям content view), поэтому высота строки подстраивается под содержимое, а длинные названия переносятся.
+- `ViewController` — implements UITableViewDataSource,
+  displays one row for each cartoon, and creates reusable
+  cells using `dequeueReusableCell(withIdentifier:for:)`
+  with the `FavoriteCell` identifier.
 
-## Запуск
+## User Interface
 
-Открыть `FavoritesList.xcodeproj` в Xcode, выбрать симулятор iPhone и нажать Cmd+R. Дополнительная настройка не нужна.
+The entire user interface is created in `Main.storyboard`
+without programmatic layout.
 
-Постеры фильмов принадлежат их правообладателям и используются только в учебных целях.
-## Запись экрана
+- UITableView occupies the entire Safe Area.
 
-[Прокрутка всего списка (scroll-demo.mp4)](recording/scroll-demo.mp4)
+- The prototype cell uses the `FavoriteCell` class
+  and identifier.
+
+- The horizontal Outer Stack contains a 60×90 cartoon
+  poster on the left and a vertical Info Stack on the right.
+
+- The Info Stack contains the cartoon title, animation
+  studio, release year, and a Rating Stack with five stars.
+
+- Auto Layout constraints allow the row height to adjust
+  automatically to its content.
+
+- Long cartoon titles can wrap onto multiple lines.
+
+- The application uses a custom minimalist purple App Icon.
+
+## Technologies Used
+
+- Swift
+- UIKit
+- Storyboard
+- UITableView
+- UITableViewCell
+- UIStackView
+- Auto Layout
+- SF Symbols
+- Assets.xcassets
+
+## How to Run
+
+1. Open `FavoritesList.xcodeproj` in Xcode.
+2. Select an iPhone Simulator.
+3. Press Command + R to build and run the application.
+
+No additional configuration or third-party libraries
+are required.
+
+
+All cartoon posters belong to their respective copyright
+holders and are used for educational purposes only.
