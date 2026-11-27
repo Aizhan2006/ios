@@ -1,46 +1,143 @@
+
 # Lab 11 — Superheroes: List & Detail with a Real API
 
-**Student:** Zhantore Orazymbetov
+**Student:** Aizhan Mukhametzhan  
+**Theme:** HeroVerse — Superheroes
 
 ## Description
-Superheroes is a two-screen UIKit app built with Storyboard.
-The list screen loads all 563 heroes from the [Superhero API](https://akabab.github.io/superhero-api/api/) with one request (`all.json`) and shows them in a table inside a navigation controller titled **Heroes**.
-Each row shows the hero's name and a coloured gender icon, and the card shrinks with a spring animation when touched.
-Tapping a hero opens a designed detail page with the hero's image, a coloured alignment badge and three tabs: Stats, Appearance and Bio.
 
-## How the data travels
-1. `ViewController.viewDidLoad` starts the activity indicator and calls `HeroService.fetchHeroes`.
-2. `HeroService` sends the request with `URLSession.shared.dataTask`. The completion handler runs on a **background thread**, where the service checks the error, the HTTP status code and the data, then decodes `[Hero]` with `JSONDecoder` (Codable).
-3. The result comes back as `Result<[Hero], Error>`. The view controller switches to the **main thread** with `DispatchQueue.main.async`, because UIKit may only be used on the main thread: it stops the indicator, stores the heroes and calls `tableView.reloadData()` (or shows an alert with Retry on failure).
-4. `cellForRowAt` dequeues a `HeroCell` and calls `configure(with:)`, which sets every field each time, so reused cells never show the wrong hero.
-5. On tap, `prepare(for:sender:)` passes the selected `Hero` to `DetailViewController`; nothing is downloaded again except the image.
-6. The detail image is downloaded with `URLSession`, turned into `UIImage(data:)` and shown on the main thread; a placeholder is shown until it arrives.
+HeroVerse is a two-screen UIKit application built using Storyboard.
 
-Missing values in the API (`"-"`, `null`, empty strings, `"0 cm"`, `"0 kg"`) are shown as **Unknown**.
+The application loads superheroes from the public 
+[Superhero API](https://akabab.github.io/superhero-api/api/) 
+using a single request to `all.json`.
 
-## Properties on the detail page (15 from 3 groups)
-| # | Property | Group | How it is presented |
+The main screen displays all superheroes in a UITableView 
+inside a UINavigationController titled **Heroes**.
+
+Each cell displays the superhero's name and a colored 
+gender icon. The cell also has a spring animation 
+when the user taps it.
+
+The Detail screen displays the superhero's image, name, 
+publisher, alignment badge, and three interactive sections:
+
+- Stats
+- Appearance
+- Bio
+
+## How It Works
+
+1. `ViewController.swift` starts the activity indicator 
+   and requests superhero data from `HeroService`.
+
+2. `HeroService.swift` uses `URLSession.shared.dataTask` 
+   to download JSON data from the API.
+
+3. `JSONDecoder` converts the JSON response into 
+   an array of `Hero` objects.
+
+4. `DispatchQueue.main.async` updates the interface 
+   on the main thread.
+
+5. `HeroCell.swift` displays the superhero's name 
+   and gender icon.
+
+6. The selected superhero is passed to 
+   `DetailViewController` using the `showDetail` segue.
+
+7. The Detail screen displays the selected hero's 
+   information without downloading the hero data again.
+
+8. The superhero image is downloaded separately 
+   using URLSession. A placeholder is displayed 
+   until the image is loaded.
+
+9. If a network error occurs, the application displays 
+   an alert with Retry and Cancel options.
+
+Missing or invalid values are displayed as **Unknown**.
+
+## Project Structure
+
+| File | Purpose |
+|---|---|
+| Hero.swift | Data model and missing value handling |
+| HeroService.swift | API requests and image downloading |
+| HeroCell.swift | Custom table view cell and touch animation |
+| ViewController.swift | Superhero list and navigation |
+| DetailViewController.swift | Detailed superhero information |
+| Main.storyboard | User interface and Auto Layout |
+| AppDelegate.swift | Application lifecycle |
+| SceneDelegate.swift | Scene and window lifecycle |
+
+## Detail Screen Properties
+
+The application displays 15 properties from 
+three different JSON groups.
+
+| # | Property | Group | Presentation |
 |---|---|---|---|
-| 1 | Intelligence | powerstats | Animated progress bar (blue) + value |
-| 2 | Strength | powerstats | Animated progress bar (red) + value |
-| 3 | Speed | powerstats | Animated progress bar (yellow) + value |
-| 4 | Durability | powerstats | Animated progress bar (green) + value |
-| 5 | Power | powerstats | Animated progress bar (purple) + value |
-| 6 | Combat | powerstats | Animated progress bar (orange) + value |
-| 7 | Race | appearance | Key–value row in the Appearance tab |
-| 8 | Height (cm) | appearance | Key–value row in the Appearance tab |
-| 9 | Weight (kg) | appearance | Key–value row in the Appearance tab |
-| 10 | Eye color | appearance | Key–value row in the Appearance tab |
-| 11 | Alignment | biography | Coloured badge under the name (good green, bad red, neutral grey) |
-| 12 | Publisher | biography | Secondary text next to the badge |
-| 13 | Full name | biography | Key–value row in the Bio tab |
-| 14 | Place of birth | biography | Key–value row in the Bio tab |
-| 15 | First appearance | biography | Key–value row in the Bio tab |
+| 1 | Intelligence | Powerstats | Blue animated progress bar |
+| 2 | Strength | Powerstats | Red animated progress bar |
+| 3 | Speed | Powerstats | Yellow animated progress bar |
+| 4 | Durability | Powerstats | Green animated progress bar |
+| 5 | Power | Powerstats | Purple animated progress bar |
+| 6 | Combat | Powerstats | Orange animated progress bar |
+| 7 | Race | Appearance | Text label |
+| 8 | Height | Appearance | Text label |
+| 9 | Weight | Appearance | Text label |
+| 10 | Eye Color | Appearance | Text label |
+| 11 | Alignment | Biography | Colored badge |
+| 12 | Publisher | Biography | Secondary text label |
+| 13 | Full Name | Biography | Text label |
+| 14 | Place of Birth | Biography | Text label |
+| 15 | First Appearance | Biography | Text label |
 
-The power bars fill one after another when the page opens and again each time the Stats tab is selected. The tabs switch with a fade animation.
+## Interactive Features
+
+- Animated progress bars for superhero statistics.
+- Segmented control for switching between sections.
+- Spring animation when selecting a superhero.
+- Colored gender icons.
+- Colored alignment badges.
+- Alphabetically sorted superhero list.
+- Activity indicator during data loading.
+- Network error handling with Retry functionality.
+- Placeholder image while downloading.
+- Automatic row deselection when returning to the list.
+
+## Technologies Used
+
+- Swift
+- UIKit
+- Storyboard
+- Auto Layout
+- UITableView
+- UINavigationController
+- UISegmentedControl
+- UIProgressView
+- URLSession
+- Codable / Decodable
+- JSONDecoder
+- DispatchQueue
+- SF Symbols
+- REST API
+
+No third-party libraries are used.
 
 ## Screenshots
 
-| List | Detail — Stats | Detail — Appearance | Detail — Bio |
-|:---:|:---:|:---:|:---:|
-| <img src="screenshots/list.png" width="200"> | <img src="screenshots/detail-1.png" width="200"> | <img src="screenshots/detail-2.png" width="200"> | <img src="screenshots/detail-3.png" width="200"> |
+### Heroes List
+
+<img src="screenshots/list.png" width="250">
+
+### Superhero Details
+
+| Detail 1 | Detail 2 |
+|:---:|:---:|
+| <img src="screenshots/det1.png" width="250"> | <img src="screenshots/det2.png" width="250"> |
+
+| Detail 3 | Detail 4 |
+|:---:|:---:|
+| <img src="screenshots/det3.png" width="250"> | <img src="screenshots/det4.png" width="250"> |
